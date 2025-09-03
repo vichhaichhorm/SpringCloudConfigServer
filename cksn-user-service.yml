@@ -1,14 +1,18 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5433/cksn_user_db
-    username: user
-    password: userpass
+    url: jdbc:mysql://localhost:3308/cksn_token_db?useSSL=false&serverTimezone=UTC
+    username: token
+    password: tokenpass
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: false
     properties:
-      hibernate.format_sql: true
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
 
 eureka:
   client:
@@ -21,3 +25,4 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: http://localhost:8081/realms/cks-realm
+
